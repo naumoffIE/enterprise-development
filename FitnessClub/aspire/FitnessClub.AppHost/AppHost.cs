@@ -12,6 +12,7 @@ var mysql = builder.AddMySql("mysql", mysqlPassword, port: ephemeral ? null : 33
 if (!ephemeral)
     mysql.WithDataVolume("fitnessclub-mysql-data");
 var db = mysql.AddDatabase("fitnessclub-db");
+var kafka = builder.AddKafka("kafka").WithKafkaUI();
 
 var migrations = builder
     .AddProject<Projects.FitnessClub_MigrationService>("fitnessclub-migrations")
@@ -24,7 +25,9 @@ builder.AddProject<Projects.FitnessClub_Api>("fitnessclub-api")
     .WithUrl("/scalar/v1", "Scalar")
     .WithHttpHealthCheck("/health")
     .WithReference(db)
+    .WithReference(kafka)
     .WaitFor(db)
+    .WaitFor(kafka)
     .WaitForCompletion(migrations);
 
 builder.Build().Run();
