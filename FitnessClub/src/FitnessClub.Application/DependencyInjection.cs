@@ -1,7 +1,6 @@
 using FitnessClub.Application.Services;
 using FitnessClub.Application.Services.Analytics;
 using FitnessClub.Application.Validation;
-using FitnessClub.Application.Messaging;
 using FitnessClub.Contracts.Dtos.Edit;
 using FitnessClub.Contracts.Dtos.Read;
 using FitnessClub.Contracts.Interfaces;
@@ -21,7 +20,6 @@ public static class DependencyInjection
     /// <returns>Та же коллекция сервисов для дальнейшей настройки</returns>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddSingleton<IBookingEventPublisher, NoopBookingEventPublisher>();
         services.AddScoped<PassportNumberUniquenessValidator>();
         services.AddScoped<BookingScheduleValidator>();
         services.AddScoped<IAnalyticsService, AnalyticsService>();
