@@ -3,6 +3,7 @@ using FitnessClub.Api.ExceptionHandlers;
 using FitnessClub.Application;
 using FitnessClub.Infrastructure.EfCore;
 using FitnessClub.Infrastructure.EfCore.Persistence;
+using FitnessClub.Infrastructure.Kafka;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -20,6 +21,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 builder.Services.AddApplication();
+builder.Services.AddKafka(builder.Configuration);
 
 builder.Services.AddExceptionHandler<ApplicationExceptionHandler>();
 builder.Services.AddProblemDetails();
